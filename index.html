@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    >
+
+    <title>For You ♡</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+    --pink-light: #ffe0eb;
+    --pink: #ff8fab;
+    --pink-dark: #ff4d7e;
+    --rose: #e0245e;
+    --text: #4a1f2f;
+    --white: rgba(255, 255, 255, 0.78);
+}
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Georgia, "Times New Roman", serif;
+            color: var(--text);
+            background:
+    radial-gradient(
+        circle at 20% 20%,
+        rgba(255, 255, 255, 0.85),
+        transparent 30%
+    ),
+    radial-gradient(
+        circle at 80% 80%,
+        rgba(255, 143, 171, 0.55),
+        transparent 35%
+    ),
+    linear-gradient(
+        135deg,
+        #fff0f5 0%,
+        #ffd6e5 45%,
+        #ffb3cb 100%
+    );
+            overflow-x: hidden;
+        }
+
+        /* --------------------
+           FLOATING HEARTS
+        -------------------- */
+
+        .hearts {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -50px;
+            font-size: 18px;
+            opacity: 0;
+            animation: floatHeart linear infinite;
+        }
+
+        .heart:nth-child(1) {
+            left: 8%;
+            animation-duration: 12s;
+            animation-delay: 1s;
+        }
+
+        .heart:nth-child(2) {
+            left: 22%;
+            animation-duration: 15s;
+            animation-delay: 4s;
+            font-size: 14px;
+        }
+
+        .heart:nth-child(3) {
+            left: 40%;
+            animation-duration: 11s;
+            animation-delay: 2s;
+            font-size: 22px;
+        }
+
+        .heart:nth-child(4) {
+            left: 63%;
+            animation-duration: 16s;
+            animation-delay: 6s;
+            font-size: 13px;
+        }
+
+        .heart:nth-child(5) {
+            left: 82%;
+            animation-duration: 13s;
+            animation-delay: 3s;
+            font-size: 20px;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+
+            15% {
+                opacity: 0.45;
+            }
+
+            70% {
+                opacity: 0.3;
+            }
+
+            100% {
+                transform: translateY(-110vh) rotate(25deg);
+                opacity: 0;
+            }
+        }
+
+        /* --------------------
+           COMMON
+        -------------------- */
+
+        section {
+            position: relative;
+            z-index: 2;
+        }
+
+        .container {
+            width: min(900px, 90%);
+            margin: 0 auto;
+        }
+
+        .eyebrow {
+            font-size: 13px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--pink-dark);
+            margin-bottom: 18px;
+        }
+
+        .title {
+            font-size: clamp(42px, 10vw, 82px);
+            line-height: 0.95;
+            font-weight: normal;
+            color: var(--rose);
+        }
+
+        .subtitle {
+            margin-top: 22px;
+            font-size: 18px;
+            line-height: 1.7;
+            color: #79505e;
+        }
+
+        .small-heart {
+            color: var(--pink-dark);
+        }
+
+        /* --------------------
+           HERO
+        -------------------- */
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            animation: heroAppear 1.5s ease forwards;
+        }
+
+        @keyframes heroAppear {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-decoration {
+            font-size: 45px;
+            margin-bottom: 20px;
+            animation: heartbeat 2s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.12);
+            }
+        }
+
+        .open-button {
+            margin-top: 40px;
+            padding: 15px 35px;
+            border: 1px solid rgba(169, 79, 110, 0.3);
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.65);
+            color: var(--rose);
+            font-family: inherit;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .open-button:hover {
+            transform: translateY(-3px);
+            background: white;
+            box-shadow: 0 12px 35px rgba(169, 79, 110, 0.15);
+        }
+
+        /* --------------------
+           MAIN CONTENT
+        -------------------- */
+
+        .content {
+            display: none;
+        }
+
+        .content.show {
+            display: block;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .intro {
+            text-align: center;
+            padding: 110px 0 70px;
+        }
+
+        .intro h2 {
+            font-size: clamp(34px, 7vw, 58px);
+            font-weight: normal;
+            color: var(--rose);
+        }
+
+        .intro p {
+            max-width: 580px;
+            margin: 25px auto 0;
+            line-height: 1.8;
+            font-size: 17px;
+        }
+
+        /* --------------------
+           PHOTO GRID
+        -------------------- */
+
+        .photos {
+            padding: 30px 0 100px;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 28px;
+        }
+
+        .photo-card {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 12px 12px 22px;
+            border-radius: 4px;
+            box-shadow:
+                0 15px 40px rgba(120, 60, 80, 0.1);
+            backdrop-filter: blur(8px);
+            transition: 0.45s ease;
+        }
+
+        .photo-card:nth-child(even) {
+            transform: translateY(30px) rotate(1.2deg);
+        }
+
+        .photo-card:nth-child(odd) {
+            transform: rotate(-1deg);
+        }
+
+        .photo-card:hover {
+            transform: translateY(-8px) rotate(0deg);
+            box-shadow:
+                0 25px 55px rgba(120, 60, 80, 0.17);
+        }
+
+        .photo-card img {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            display: block;
+            border-radius: 2px;
+        }
+
+        .photo-caption {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 16px;
+            color: #774957;
+        }
+
+        /* --------------------
+           MESSAGE BUTTONS
+        -------------------- */
+
+        .messages {
+            padding: 90px 0;
+            text-align: center;
+        }
+
+        .messages h2 {
+            font-size: clamp(32px, 7vw, 55px);
+            font-weight: normal;
+            color: var(--rose);
+        }
+
+        .buttons {
+            margin-top: 45px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+        }
+
+        .message-button {
+            border: 1px solid rgba(169, 79, 110, 0.25);
+            background: rgba(255, 255, 255, 0.62);
+            color: var(--rose);
+            border-radius: 50px;
+            padding: 14px 22px;
+            font-family: inherit;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .message-button:hover {
+            background: white;
+            transform: translateY(-3px);
+        }
+
+        .message-box {
+            min-height: 90px;
+            max-width: 600px;
+            margin: 35px auto 0;
+            padding: 25px;
+            border-radius: 20px;
+            background: var(--white);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: 0.4s ease;
+        }
+
+        .message-box.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .message-text {
+            font-size: 19px;
+            line-height: 1.7;
+            font-style: italic;
+        }
+
+        /* --------------------
+           MUSIC
+        -------------------- */
+
+        .music-section {
+            padding: 60px 0 100px;
+            text-align: center;
+        }
+
+        .music-card {
+            max-width: 480px;
+            margin: 35px auto 0;
+            padding: 25px;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 15px 45px rgba(120, 60, 80, 0.1);
+        }
+
+        .music-icon {
+            font-size: 32px;
+        }
+
+        .song-name {
+            margin-top: 12px;
+            font-size: 18px;
+            color: var(--rose);
+        }
+
+        .music-controls {
+            margin-top: 20px;
+        }
+
+        .play-button {
+            width: 55px;
+            height: 55px;
+            border: none;
+            border-radius: 50%;
+            background: var(--rose);
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .play-button:hover {
+            transform: scale(1.08);
+        }
+
+        /* --------------------
+           FINAL
+        -------------------- */
+
+        .final {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .final-card {
+            max-width: 700px;
+        }
+
+        .final-photo {
+            width: min(350px, 85vw);
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            border-radius: 5px;
+            box-shadow:
+                0 30px 70px rgba(120, 60, 80, 0.2);
+            margin-bottom: 45px;
+        }
+
+        .final h2 {
+            font-size: clamp(34px, 7vw, 60px);
+            font-weight: normal;
+            color: var(--rose);
+        }
+
+        .final p {
+            margin-top: 22px;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        .final-heart {
+            margin-top: 35px;
+            font-size: 35px;
+            animation: heartbeat 2s infinite;
+        }
+
+        /* --------------------
+           FOOTER
+        -------------------- */
+
+        footer {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 35px;
+            color: rgba(91, 53, 66, 0.55);
+            font-size: 13px;
+        }
+
+        /* --------------------
+           MOBILE
+        -------------------- */
+
+        @media (max-width: 650px) {
+
+            .hero {
+                min-height: 100svh;
+            }
+
+            .photo-grid {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .photo-card:nth-child(even),
+            .photo-card:nth-child(odd) {
+                transform: none;
+            }
+
+            .photo-card:hover {
+                transform: translateY(-4px);
+            }
+
+            .buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .message-button {
+                width: 100%;
+            }
+
+            .intro {
+                padding-top: 80px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Floating hearts -->
+    <div class="hearts">
+        <div class="heart">♡</div>
+        <div class="heart">♡</div>
+        <div class="heart">♡</div>
+        <div class="heart">♡</div>
+        <div class="heart">♡</div>
+    </div>
+
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+
+        <div class="hero-content">
+
+            <div class="hero-decoration">♡</div>
+
+            <div class="eyebrow">
+                made with love
+            </div>
+
+            <h1 class="title">
+                For You
+            </h1>
+
+            <p class="subtitle">
+                A little corner that belongs only to you<br>
+                and me, filled with my thoughts and feelings.<br>
+            </p>
+
+            <button class="open-button" onclick="openCard()">
+                open ♡
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="content" id="content">
+
+        <!-- INTRO -->
+        <section class="intro">
+
+            <div class="container">
+
+                <div class="eyebrow">
+                    just because
+                </div>
+
+                <h2>
+                   I'm glad I have you.
+                </h2>
+
+                <p>
+                    It all started with a small chat,
+                    and turned into something we didn't expect.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- PHOTOS -->
+        <section class="photos">
+
+            <div class="container">
+
+                <div class="photo-grid">
+
+                    <div class="photo-card">
+    <img src="photos/photo1.jpg" alt="Photo">
+    <div class="photo-caption">you ♡</div>
+</div>
+
+<div class="photo-card">
+    <img src="photos/photo2.jpg" alt="Photo">
+    <div class="photo-caption">my favorite eyes</div>
+</div>
+
+<div class="photo-card">
+    <img src="photos/photo3.jpg" alt="Photo">
+    <div class="photo-caption">pretty as always</div>
+</div>
+
+<div class="photo-card">
+    <img src="photos/photo4.jpg" alt="Photo">
+    <div class="photo-caption">one of my favorites</div>
+</div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MESSAGES -->
+        <section class="messages">
+
+            <div class="container">
+
+                <div class="eyebrow">
+                    little messages
+                </div>
+
+                <h2>
+                    A few things I want to tell you!
+                </h2>
+
+                <div class="buttons">
+
+                    <button
+                        class="message-button"
+                        onclick="showMessage('love')"
+                    >
+                        I love you ♡
+                    </button>
+
+                    <button
+                        class="message-button"
+                        onclick="showMessage('smile')"
+                    >
+                        You make me smile
+                    </button>
+
+                    <button
+                        class="message-button"
+                        onclick="showMessage('special')"
+                    >
+                        You are special
+                    </button>
+
+                    <button
+                        class="message-button"
+                        onclick="showMessage('more')"
+                    >
+                        One more thing...
+                    </button>
+
+                </div>
+
+                <div class="message-box" id="messageBox">
+                    <p
+                        class="message-text"
+                        id="messageText"
+                    ></p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MUSIC -->
+        <section class="music-section">
+
+            <div class="container">
+
+                <div class="eyebrow">
+                    our little soundtrack
+                </div>
+
+                <div class="music-card">
+
+                    <div class="music-icon">
+                        ♫
+                    </div>
+
+                    <div class="song-name">
+                        A song for you
+                    </div>
+
+                    <div class="music-controls">
+
+                        <button
+                            class="play-button"
+                            id="playButton"
+                            onclick="toggleMusic()"
+                        >
+                            ▶
+                        </button>
+
+                    </div>
+
+                    <audio id="music">
+                        <source
+                            src="music/song.mp3"
+                            type="audio/mpeg"
+                        >
+                    </audio>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FINAL -->
+        <section class="final">
+
+            <div class="final-card">
+
+                <img
+                    class="final-photo"
+                    src="photos/photo2.jpg"
+                    alt="You"
+                >
+
+                <h2>
+                    I'm happy<br>
+                    I found you.
+                </h2>
+
+                <p>
+                    No matter what happens,<br>
+                    I'm already grateful to the heavens that our paths crossed,<br>
+                    and now we'll move forward together
+                </p>
+
+                <div class="final-heart">
+                    ♡
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        made with ♡
+    </footer>
+
+
+    <script>
+
+        /* --------------------
+           OPEN CARD
+        -------------------- */
+
+        function openCard() {
+
+            const content = document.getElementById("content");
+
+            content.classList.add("show");
+
+            setTimeout(() => {
+
+                content.scrollIntoView({
+                    behavior: "smooth"
+                });
+
+            }, 100);
+
+            // Try to start music after user interaction
+            const music = document.getElementById("music");
+
+            music.play().then(() => {
+
+                document.getElementById("playButton").textContent = "❚❚";
+
+            }).catch(() => {
+
+                // Browser may block autoplay.
+                // User can press the play button manually.
+
+            });
+
+        }
+
+
+        /* --------------------
+           MESSAGES
+        -------------------- */
+
+        const messages = {
+
+            love:
+                "I love you more than you can imagine. ♡",
+
+            smile:
+                "Ever since you came into my life, I've been smiling more and feeling loved.",
+
+            special:
+                "You're not like everyone else, you're special to me.",
+
+            more:
+                "I don't need a reason to give you a little surprise like this-you deserve more than that. But for now, here's my little love letter. ♡"
+
+        };
+
+
+        function showMessage(type) {
+
+            const box = document.getElementById("messageBox");
+            const text = document.getElementById("messageText");
+
+            text.textContent = messages[type];
+
+            box.classList.remove("visible");
+
+            setTimeout(() => {
+
+                box.classList.add("visible");
+
+            }, 50);
+
+        }
+
+
+        /* --------------------
+           MUSIC
+        -------------------- */
+
+        function toggleMusic() {
+
+            const music = document.getElementById("music");
+            const button = document.getElementById("playButton");
+
+            if (music.paused) {
+
+                music.play();
+
+                button.textContent = "❚❚";
+
+            } else {
+
+                music.pause();
+
+                button.textContent = "▶";
+
+            }
+
+        }
+
+
+        /* --------------------
+           MUSIC BUTTON STATE
+        -------------------- */
+
+        const music = document.getElementById("music");
+
+        music.addEventListener("ended", () => {
+
+            document.getElementById("playButton").textContent = "▶";
+
+        });
+
+    </script>
+
+</body>
+</html>
